@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Zyaro | Toko Digital</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at 20% 30%, #eef2f7 0%, #dce5ec 100%);
+            min-height: 100vh;
+            padding: 24px 16px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .main-card {
+            background: rgba(255, 255, 255, 0.97);
+            border-radius: 48px;
+            padding: 28px 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255,255,255,0.6);
+        }
+
+        /* ========== LOGO AREA ========== */
+        .logo-container {
+            text-align: center;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        .logo-icon {
+            font-size: 48px;
+            margin-bottom: 8px;
+            display: inline-block;
+            animation: gentleFloat 3s ease-in-out infinite;
+        }
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+        .logo-text {
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #1e3a5f, #2c5282);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            position: relative;
+            display: inline-block;
+        }
+        .logo-text::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 3px;
+            background: linear-gradient(135deg, #1e3a5f, #2c5282);
+            border-radius: 3px;
+        }
+        .sub-logo {
+            font-size: 11px;
+            font-weight: 600;
+            color: #5b7a9a;
+            margin-top: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            background: #eef2fc;
+            display: inline-block;
+            padding: 5px 16px;
+            border-radius: 40px;
+        }
+        .tagline-new {
+            color: #7f9cbb;
+            font-size: 11px;
+            margin-top: 10px;
+            font-weight: 500;
+        }
+
+        .payment-icons {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 16px 0 8px;
+        }
+        .payment-icons span {
+            background: #f0f4f9;
+            padding: 6px 16px;
+            border-radius: 60px;
+            font-size: 12px;
+            font-weight: 500;
+            color: #1f4e6e;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1f3b4c;
+            margin: 24px 0 14px 4px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .section-title span {
+            background: #1f4e6e;
+            color: white;
+            font-size: 11px;
+            padding: 2px 12px;
+            border-radius: 30px;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+        .menu-card {
+            background: #ffffff;
+            border-radius: 28px;
+            padding: 18px 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+            border: 1px solid #e2edf2;
+        }
+        .menu-card:active {
+            transform: scale(0.97);
+            background: #f8fafc;
+            border-color: #2c5282;
+        }
+        .menu-icon {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+        .menu-name {
+            font-weight: 700;
+            font-size: 14px;
+            color: #1e2f3e;
+        }
+        .menu-desc {
+            font-size: 10px;
+            color: #7f9cbb;
+            margin-top: 5px;
+        }
+
+        .order-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #1e3a5f, #2c5282);
+            border: none;
+            padding: 16px;
+            border-radius: 60px;
+            color: white;
+            font-weight: 700;
+            font-size: 17px;
+            margin: 20px 0 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .order-btn:active {
+            transform: scale(0.98);
+        }
+
+        .footer {
+            text-align: center;
+            color: #8aaec0;
+            font-size: 10px;
+            margin-top: 10px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(6px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background: white;
+            width: 88%;
+            max-width: 380px;
+            border-radius: 40px;
+            padding: 20px;
+            max-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #cbdde6;
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e2edf2;
+            padding-bottom: 12px;
+            margin-bottom: 14px;
+        }
+        .modal-header h3 {
+            color: #1e3a5f;
+            font-size: 18px;
+        }
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: #7f9cbb;
+        }
+        .modal-options {
+            overflow-y: auto;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .option-item {
+            background: #f8fafc;
+            padding: 12px 14px;
+            border-radius: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            border: 1px solid #e2edf2;
+        }
+        .option-name {
+            font-weight: 500;
+            color: #1e2f3e;
+            font-size: 12px;
+        }
+        .option-price {
+            font-weight: 700;
+            color: #2c5282;
+            font-size: 12px;
+        }
+        .modal-footer {
+            margin-top: 14px;
+            text-align: center;
+            font-size: 11px;
+            color: #8aaec0;
+        }
+        .search-box {
+            margin-bottom: 12px;
+            padding: 10px;
+            border-radius: 30px;
+            border: 1px solid #e2edf2;
+            background: white;
+            font-size: 13px;
+        }
+
+        /* Decorative elements */
+        .decoration {
+            text-align: center;
+            margin-top: 5px;
+        }
+        .dot {
+            display: inline-block;
+            width: 4px;
+            height: 4px;
+            background: #cbd5e1;
+            border-radius: 50%;
+            margin: 0 4px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="main-card">
+        <!-- ========== LOGO ZYARO | TOKO DIGITAL ========== -->
+        <div class="logo-container">
+            <div class="logo-icon">✨</div>
+            <div>
+                <span class="logo-text">Zyaro</span>
+            </div>
+            <div class="sub-logo">TOKO DIGITAL</div>
+            <div class="tagline-new">
+                <span class="dot"></span> Aman <span class="dot"></span> Cepat <span class="dot"></span> Terpercaya <span class="dot"></span>
+            </div>
+        </div>
+
+        <div class="payment-icons">
+            <span>🏦 BANK</span>
+            <span>📱 QRIS</span>
+            <span>⚡ WALL-E</span>
+        </div>
+
+        <!-- GAME -->
+        <div class="section-title">🎮 <span>GAME</span></div>
+        <div class="menu-grid">
+            <div class="menu-card" data-menu="freefire"><div class="menu-icon">🔥</div><div class="menu-name">Free Fire</div><div class="menu-desc">Diamond 5-36500 + Member</div></div>
+            <div class="menu-card" data-menu="ml"><div class="menu-icon">⚔️</div><div class="menu-name">Mobile Legends</div><div class="menu-desc">Diamond 5-9288 + Weekly Pass</div></div>
+        </div>
+
+        <!-- E-WALLET -->
+        <div class="section-title">💳 <span>E-WALLET</span></div>
+        <div class="menu-grid">
+            <div class="menu-card" data-menu="dana"><div class="menu-icon">💙</div><div class="menu-name">Dana</div><div class="menu-desc">Top Up Saldo</div></div>
+            <div class="menu-card" data-menu="ovo"><div class="menu-icon">💜</div><div class="menu-name">OVO</div><div class="menu-desc">Top Up Saldo</div></div>
+            <div class="menu-card" data-menu="gopay"><div class="menu-icon">💚</div><div class="menu-name">GoPay</div><div class="menu-desc">Top Up Saldo</div></div>
+            <div class="menu-card" data-menu="shopeepay"><div class="menu-icon">🛒</div><div class="menu-name">ShopeePay</div><div class="menu-desc">Saldo & Food</div></div>
+        </div>
+
+        <!-- PULSA & TOKEN -->
+        <div class="section-title">📱 <span>PULSA & TOKEN</span></div>
+        <div class="menu-grid">
+            <div class="menu-card" data-menu="telkomsel"><div class="menu-icon">📶</div><div class="menu-name">Telkomsel</div><div class="menu-desc">Pulsa & Masa Aktif</div></div>
+            <div class="menu-card" data-menu="tri"><div class="menu-icon">📳</div><div class="menu-name">Tri (Indosat)</div><div class="menu-desc">Pulsa & Masa Aktif</div></div>
+            <div class="menu-card" data-menu="xl"><div class="menu-icon">🔴</div><div class="menu-name">XL</div><div class="menu-desc">Pulsa & Masa Aktif</div></div>
+            <div class="menu-card" data-menu="axis"><div class="menu-icon">🟠</div><div class="menu-name">Axis</div><div class="menu-desc">Pulsa & Masa Aktif</div></div>
+            <div class="menu-card" data-menu="listrik"><div class="menu-icon">⚡</div><div class="menu-name">Token Listrik VIP</div><div class="menu-desc">PLN Prabayar</div></div>
+        </div>
+
+        <button class="order-btn" id="btnOrderWhatsapp">🛒 ORDER VIA WHATSAPP</button>
+        <div class="footer">© 2025 Zyaro | Toko Digital • Harga Genap • Langganan Setia</div>
+    </div>
+</div>
+
+<div id="modalPopup" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="modalTitle">Pilih Produk</h3>
+            <button class="close-modal" id="closeModalBtn">&times;</button>
+        </div>
+        <input type="text" id="searchInput" class="search-box" placeholder="🔍 Cari produk...">
+        <div id="modalOptions" class="modal-options"></div>
+        <div class="modal-footer">Klik produk untuk memesan</div>
+    </div>
+</div>
+
+<script>
+    // ==========================================
+    // 🔧 GANTI NOMOR WA LO DI SINI
+    // ==========================================
+    const NOMOR_ADMIN = "628979186611";  // <==== GANTI DENGAN NOMOR WHATSAPP LO!
+    // ==========================================
+
+    let selectedProduct = "";
+
+    // ==================== FREE FIRE (GENAP + PROFIT MAKSIMAL) ====================
+    const freefireItems = [
+        "5 Diamond|Rp 3.000", "10 Diamond|Rp 4.000", "12 Diamond|Rp 4.500", "15 Diamond|Rp 5.000",
+        "20 Diamond|Rp 6.000", "25 Diamond|Rp 7.000", "30 Diamond|Rp 8.000", "40 Diamond|Rp 9.000",
+        "50 Diamond|Rp 9.000", "55 Diamond|Rp 10.000", "60 Diamond|Rp 11.000", "70 Diamond|Rp 12.000",
+        "75 Diamond|Rp 13.000", "80 Diamond|Rp 14.000", "90 Diamond|Rp 15.000", "95 Diamond|Rp 16.000",
+        "100 Diamond|Rp 16.000", "120 Diamond|Rp 18.000", "125 Diamond|Rp 19.000", "130 Diamond|Rp 20.000",
+        "140 Diamond|Rp 20.000", "145 Diamond|Rp 21.000", "150 Diamond|Rp 22.000", "160 Diamond|Rp 24.000",
+        "170 Diamond|Rp 25.000", "180 Diamond|Rp 26.000", "190 Diamond|Rp 27.000", "200 Diamond|Rp 28.000",
+        "210 Diamond|Rp 31.000", "230 Diamond|Rp 33.000", "250 Diamond|Rp 35.000", "260 Diamond|Rp 36.000",
+        "280 Diamond|Rp 38.000", "300 Diamond|Rp 41.000", "355 Diamond|Rp 47.000", "360 Diamond|Rp 48.000",
+        "350 Diamond|Rp 48.000", "375 Diamond|Rp 52.000", "400 Diamond|Rp 56.000", "405 Diamond|Rp 53.000",
+        "420 Diamond|Rp 56.000", "425 Diamond|Rp 55.000", "455 Diamond|Rp 61.000", "475 Diamond|Rp 62.000",
+        "495 Diamond|Rp 66.000", "500 Diamond|Rp 66.000", "510 Diamond|Rp 69.000", "512 Diamond|Rp 69.000",
+        "515 Diamond|Rp 70.000", "520 Diamond|Rp 69.000", "545 Diamond|Rp 71.000", "565 Diamond|Rp 74.000",
+        "600 Diamond|Rp 78.000", "635 Diamond|Rp 83.000", "645 Diamond|Rp 84.000", "700 Diamond|Rp 95.000",
+        "710 Diamond|Rp 94.000", "720 Diamond|Rp 92.000", "725 Diamond|Rp 95.000", "740 Diamond|Rp 95.000",
+        "770 Diamond|Rp 100.000", "790 Diamond|Rp 102.000", "800 Diamond|Rp 101.000", "820 Diamond|Rp 105.000",
+        "840 Diamond|Rp 107.000", "860 Diamond|Rp 111.000", "910 Diamond|Rp 116.000", "925 Diamond|Rp 117.000",
+        "930 Diamond|Rp 118.000", "1000 Diamond|Rp 127.000", "1050 Diamond|Rp 132.000", "1060 Diamond|Rp 135.000",
+        "1075 Diamond|Rp 134.000", "1080 Diamond|Rp 135.000", "1145 Diamond|Rp 145.000", "1200 Diamond|Rp 150.000",
+        "1215 Diamond|Rp 152.000", "1300 Diamond|Rp 163.000", "1440 Diamond|Rp 181.000", "1450 Diamond|Rp 183.000",
+        "1490 Diamond|Rp 184.000", "1510 Diamond|Rp 187.000", "1580 Diamond|Rp 199.000", "1795 Diamond|Rp 224.000",
+        "1800 Diamond|Rp 222.000", "1875 Diamond|Rp 232.000", "1975 Diamond|Rp 245.000", "2000 Diamond|Rp 249.000",
+        "2005 Diamond|Rp 252.000", "2100 Diamond|Rp 263.000", "2140 Diamond|Rp 267.000", "2160 Diamond|Rp 265.000",
+        "2180 Diamond|Rp 271.000", "2190 Diamond|Rp 274.000", "2200 Diamond|Rp 272.000", "2210 Diamond|Rp 277.000",
+        "2225 Diamond|Rp 278.000", "2280 Diamond|Rp 280.000", "2350 Diamond|Rp 295.000", "2355 Diamond|Rp 296.000",
+        "2400 Diamond|Rp 335.000", "2575 Diamond|Rp 317.000", "2720 Diamond|Rp 343.000", "2750 Diamond|Rp 350.000",
+        "3000 Diamond|Rp 368.000", "3310 Diamond|Rp 424.000", "3620 Diamond|Rp 453.000", "3640 Diamond|Rp 446.000",
+        "3675 Diamond|Rp 465.000", "3800 Diamond|Rp 481.000", "4000 Diamond|Rp 499.000", "8010 Diamond|Rp 996.000",
+        "8730 Diamond|Rp 1.086.000", "9290 Diamond|Rp 1.157.000", "9800 Diamond|Rp 1.221.000", "14580 Diamond|Rp 1.807.000",
+        "36500 Diamond|Rp 5.000.000",
+        "Weekly Pass|Rp 28.000", "Membership Mingguan|Rp 30.000", "Membership Mingguan x2|Rp 57.000",
+        "Membership Mingguan x3|Rp 84.000", "Membership Mingguan x4|Rp 112.000", "Membership Mingguan x5|Rp 139.000",
+        "Membership Bulanan|Rp 84.000", "Membership Bulanan x2|Rp 166.000", "Membership Bulanan x3|Rp 248.000",
+        "Membership Bulanan x4|Rp 330.000", "Membership Bulanan x5|Rp 412.000", "BP Card|Rp 43.000"
+    ];
+
+    // ==================== MOBILE LEGENDS (GENAP + PROFIT MAKSIMAL) ====================
+    const mlItems = [
+        "5 Diamond|Rp 4.000", "10 Diamond|Rp 6.000", "12 Diamond|Rp 6.500", "14 Diamond|Rp 7.500",
+        "15 Diamond|Rp 7.500", "17 Diamond|Rp 7.500", "18 Diamond|Rp 8.000", "19 Diamond|Rp 8.500",
+        "20 Diamond|Rp 8.500", "23 Diamond|Rp 9.500", "28 Diamond|Rp 11.500", "30 Diamond|Rp 11.500",
+        "33 Diamond|Rp 12.500", "36 Diamond|Rp 13.500", "40 Diamond|Rp 14.500", "42 Diamond|Rp 15.000",
+        "44 Diamond|Rp 15.000", "45 Diamond|Rp 15.500", "46 Diamond|Rp 16.000", "50 Diamond|Rp 17.000",
+        "54 Diamond|Rp 17.500", "56 Diamond|Rp 18.500", "59 Diamond|Rp 19.000", "60 Diamond|Rp 19.500",
+        "64 Diamond|Rp 20.000", "65 Diamond|Rp 20.500", "66 Diamond|Rp 21.500", "68 Diamond|Rp 22.000",
+        "70 Diamond|Rp 22.500", "71 Diamond|Rp 22.500", "74 Diamond|Rp 23.500", "75 Diamond|Rp 24.000",
+        "78 Diamond|Rp 24.500", "81 Diamond|Rp 26.000", "84 Diamond|Rp 26.000", "85 Diamond|Rp 26.500",
+        "86 Diamond|Rp 27.000", "88 Diamond|Rp 27.500", "92 Diamond|Rp 28.500", "100 Diamond|Rp 31.000",
+        "110 Diamond|Rp 33.000", "112 Diamond|Rp 33.500", "113 Diamond|Rp 34.000", "114 Diamond|Rp 34.500",
+        "140 Diamond|Rp 41.000", "148 Diamond|Rp 43.000", "154 Diamond|Rp 45.000", "170 Diamond|Rp 48.000",
+        "172 Diamond|Rp 49.000", "184 Diamond|Rp 52.000", "185 Diamond|Rp 52.000", "210 Diamond|Rp 59.000",
+        "222 Diamond|Rp 63.000", "240 Diamond|Rp 67.000", "257 Diamond|Rp 69.000", "284 Diamond|Rp 79.000",
+        "296 Diamond|Rp 81.000", "305 Diamond|Rp 86.000", "344 Diamond|Rp 92.000", "355 Diamond|Rp 96.000",
+        "366 Diamond|Rp 100.000", "370 Diamond|Rp 102.000", "384 Diamond|Rp 106.000", "408 Diamond|Rp 111.000",
+        "429 Diamond|Rp 112.000", "514 Diamond|Rp 135.000", "518 Diamond|Rp 141.000", "554 Diamond|Rp 151.000",
+        "568 Diamond|Rp 149.000", "600 Diamond|Rp 153.000", "706 Diamond|Rp 180.000", "716 Diamond|Rp 188.000",
+        "750 Diamond|Rp 197.000", "758 Diamond|Rp 197.000", "790 Diamond|Rp 208.000", "875 Diamond|Rp 225.000",
+        "878 Diamond|Rp 211.000", "963 Diamond|Rp 240.000", "1050 Diamond|Rp 265.000", "1159 Diamond|Rp 295.000",
+        "1220 Diamond|Rp 292.000", "1412 Diamond|Rp 313.000", "1669 Diamond|Rp 394.000", "2010 Diamond|Rp 483.000",
+        "2195 Diamond|Rp 497.000", "2539 Diamond|Rp 582.000", "2901 Diamond|Rp 661.000", "3688 Diamond|Rp 825.000",
+        "4394 Diamond|Rp 989.000", "4830 Diamond|Rp 1.153.000", "5532 Diamond|Rp 1.242.000", "6238 Diamond|Rp 1.406.000",
+        "7727 Diamond|Rp 1.734.000", "9288 Diamond|Rp 2.500.000",
+        "Weekly Diamond Pass|Rp 31.000", "2x Weekly Pass|Rp 60.000", "3x Weekly Pass|Rp 88.000",
+        "4x Weekly Pass|Rp 116.000", "5x Weekly Pass|Rp 144.000", "Twilight Pass|Rp 148.000"
+    ];
+
+    // ==================== E-WALLET & PULSA ====================
+    const danaItems = ["10.000|Rp 12.000", "25.000|Rp 27.000", "50.000|Rp 53.000", "100.000|Rp 104.000"];
+    const ovoItems = ["10.000|Rp 12.500", "25.000|Rp 27.500", "50.000|Rp 53.500", "100.000|Rp 104.000"];
+    const gopayItems = ["10.000|Rp 12.000", "25.000|Rp 27.000", "50.000|Rp 53.000", "100.000|Rp 104.000"];
+    const shopeepayItems = ["10.000|Rp 12.000", "25.000|Rp 27.000", "50.000|Rp 53.000", "100.000|Rp 104.000", "Shopee Food 50k|Rp 54.000"];
+    const telkomselItems = ["Pulsa 10rb|Rp 13.000", "Pulsa 25rb|Rp 28.000", "Masa Aktif +30 Hari|Rp 18.000"];
+    const triItems = ["Pulsa 10rb|Rp 12.000", "Pulsa 25rb|Rp 26.000", "Masa Aktif +30 Hari|Rp 14.000"];
+    const xlItems = ["Pulsa 10rb|Rp 12.000", "Pulsa 25rb|Rp 26.000", "Masa Aktif +30 Hari|Rp 8.000"];
+    const axisItems = ["Pulsa 10rb|Rp 12.000", "Pulsa 25rb|Rp 26.000", "Masa Aktif +30 Hari|Rp 7.500"];
+    const listrikItems = ["Token 20.000|Rp 24.000", "Token 50.000|Rp 55.000", "Token 100.000|Rp 105.000"];
+
+    const produkDatabase = {
+        freefire: { title: "🔥 Free Fire Diamond & Membership", items: freefireItems },
+        ml: { title: "⚔️ Mobile Legends Diamond & Weekly Pass", items: mlItems },
+        dana: { title: "💙 Top Up Dana", items: danaItems },
+        ovo: { title: "💜 Top Up OVO", items: ovoItems },
+        gopay: { title: "💚 Top Up GoPay", items: gopayItems },
+        shopeepay: { title: "🛒 Top Up ShopeePay", items: shopeepayItems },
+        telkomsel: { title: "📶 Telkomsel - Pulsa & Masa Aktif", items: telkomselItems },
+        tri: { title: "📳 Tri / Indosat - Pulsa & Masa Aktif", items: triItems },
+        xl: { title: "🔴 XL - Pulsa & Masa Aktif", items: xlItems },
+        axis: { title: "🟠 Axis - Pulsa & Masa Aktif", items: axisItems },
+        listrik: { title: "⚡ Token Listrik VIP (PLN)", items: listrikItems }
+    };
+
+    let currentCategory = "";
+
+    const modal = document.getElementById('modalPopup');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalOptions = document.getElementById('modalOptions');
+    const searchInput = document.getElementById('searchInput');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+
+    function renderItems(items) {
+        modalOptions.innerHTML = "";
+        items.forEach(item => {
+            const [nama, harga] = item.split('|');
+            const div = document.createElement('div');
+            div.className = 'option-item';
+            div.innerHTML = `<span class="option-name">${nama}</span><span class="option-price">${harga}</span>`;
+            div.onclick = () => {
+                selectedProduct = `${nama} (${harga})`;
+                modal.style.display = "none";
+                alert(`✅ Produk dipilih: ${nama}\n💰 Harga: ${harga}\nTekan ORDER VIA WA untuk lanjut.`);
+            };
+            modalOptions.appendChild(div);
+        });
+    }
+
+    function filterItems() {
+        const searchText = searchInput.value.toLowerCase();
+        const allItems = produkDatabase[currentCategory]?.items || [];
+        const filtered = allItems.filter(item => item.toLowerCase().includes(searchText));
+        renderItems(filtered);
+    }
+
+    function showModal(category) {
+        currentCategory = category;
+        const data = produkDatabase[category];
+        if (!data) return;
+        modalTitle.innerHTML = data.title;
+        searchInput.value = "";
+        renderItems(data.items);
+        modal.style.display = "flex";
+    }
+
+    searchInput.addEventListener('input', filterItems);
+
+    document.querySelectorAll('.menu-card').forEach(card => {
+        card.addEventListener('click', function() {
+            showModal(this.getAttribute('data-menu'));
+        });
+    });
+
+    closeModalBtn.onclick = () => modal.style.display = "none";
+    window.onclick = (e) => { if (e.target === modal) modal.style.display = "none"; };
+
+    function kirimWA() {
+        if (NOMOR_ADMIN === "628979186611") {
+            alert("⚠️ Ganti nomor WA admin dulu di kode bagian atas!");
+            return;
+        }
+        if (!selectedProduct) {
+            alert("⚠️ Silakan pilih produk dulu dari menu yang tersedia.");
+            return;
+        }
+        const pesan = `Halo *Zyaro | Toko Digital*, saya mau order:%0A📦 *Produk:* ${selectedProduct}%0A💳 *Bayar Via:* (Bank/QRIS/WALL-E)%0A📝 *Catatan:* (ID / nomor tujuan)%0A%0A_Saya transfer setelah admin konfirmasi._`;
+        window.open(`https://wa.me/${NOMOR_ADMIN}?text=${pesan}`, '_blank');
+    }
+
+    document.getElementById('btnOrderWhatsapp').addEventListener('click', kirimWA);
+</script>
+</body>
+</html>
